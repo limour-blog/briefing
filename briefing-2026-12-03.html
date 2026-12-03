@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日简报 · 2026-12-03</title>
+<style>
+  :root { --bg:#faf9f7; --card:#fff; --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e5e0; --accent:#b5492e; --accent-soft:#f6e8e2; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.8; padding:40px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { border-bottom:3px solid var(--ink); padding-bottom:18px; margin-bottom:24px; }
+  header .kicker { font-size:13px; letter-spacing:.2em; color:var(--muted); text-transform:uppercase; }
+  header h1 { font-size:30px; font-weight:800; margin:6px 0 2px; }
+  header .meta { font-size:13px; color:var(--muted); }
+  .lead { background:var(--ink); color:#fff; border-radius:10px; padding:18px 22px; font-size:15px; margin-bottom:36px; }
+  .lead b { color:#f0b09a; }
+  h3 { font-size:18px; font-weight:800; margin:40px 0 12px; padding-left:12px; border-left:4px solid var(--accent); }
+  .plain { background:var(--accent-soft); border-radius:10px; padding:14px 20px; font-size:14.5px; color:#5c3a2b; margin-bottom:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 24px; font-size:14.5px; }
+  .card p { margin-bottom:12px; } .card p:last-child { margin-bottom:0; }
+  .card .num { color:var(--accent); font-weight:700; }
+  .odds { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 20px; font-size:13.5px; margin-bottom:12px; }
+  .odds .cap { font-size:12px; letter-spacing:.08em; color:var(--muted); margin-bottom:6px; }
+  .odds .row { display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px dashed var(--line); }
+  .odds .row:last-child { border-bottom:none; }
+  .odds .row b { color:var(--accent); font-weight:700; white-space:nowrap; }
+  .hn-headline { background:var(--ink); color:#fff; border-radius:10px; padding:22px; margin-top:12px; }
+  .hn-headline .rank { font-size:12px; letter-spacing:.15em; color:#d9a08d; text-transform:uppercase; }
+  .hn-headline h4 { font-size:19px; font-weight:800; margin:6px 0 4px; line-height:1.4; }
+  .hn-headline .stats { font-size:12.5px; color:#c9c9c9; }
+  .hn-headline p { font-size:14px; color:#e8e8e8; margin-top:10px; }
+  footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Daily Briefing</div>
+    <h1>每日简报</h1>
+    <div class="meta">2026 年 12 月 3 日 · 周四 · 订阅聚合 + Hacker News + Polymarket 融合</div>
+  </header>
+
+  <div class="lead"><b>一句话：</b>美国国家安全局在周三发出一份罕见的通知，要求国家保密系统的所有者和供应商立即加快向后量子密码迁移，并承认前沿 AI 公司已就影响现行密码系统的发现做过披露；同一天英伟达确认收到司法部传票、承认部分产品被转运至中国，亚马逊的开放权重模型在自研芯片上跑到每秒 2200 个词元，而伯克希尔·哈撒韦在周二宣布沃伦·巴菲特去世，享年 96 岁。</div>
+
+  <h3>① 一份深夜通知：从论文到「现在就开始换」</h3>
+  <div class="plain">一家情报机构平时很少对具体算法发话。周三它发了一份通知，说有些正在用的加密方案已经不再可靠，让所有跑保密网络的机构现在就开始换，不要等量子计算机成熟。前一天，一批理论结果刚在学界引起过一轮恐慌，多数人以为事情到此为止。</div>
+  <div class="card">
+    <p>通知来自美国国家安全局，措辞是「立即加速向后量子密码迁移」。它给出的理由有两层：一层是量子计算的老问题，另一层是新的——「前沿 SI 公司已就影响部分现行密码系统安全的发现，向美国政府做了负责任的披露」。同一天，Axios 的报道确认该机构没有点名公司、也没有说明哪些算法受影响，只提到「对手已在收集加密数据，准备在破解能力成熟后解密」。</p>
+    <p>把这份通知读成「AI 已经破解了什么」并不成立。密码工程师 Filippo Valsorda 当晚写了一篇解读（HN <span class="num">330</span> 分/<span class="num">104</span> 评论），他的判断是：通篇的关键词是 PQC，指的是 ML-KEM 与 ML-DSA；CNSA 2.0 被降为一个脚注，说明对这两个格密码标准没有新的担忧。真正读出来的信息在别处——<span class="num">256</span> 位椭圆曲线（P-256、Curve25519/X25519/Ed25519）「很可能已被攻破，或远比我们以为的弱」，RSA 与 P-384 只能当过渡方案。他也提醒，周一那批格密码论文「完全是理论性的」。</p>
+    <p>时间线由此接上前一天：<span class="num">11</span> 月 <span class="num">30</span> 日 Anthropic 公开四篇论文、<span class="num">21</span> 位密码学家组成的审查组给出首份评估；<span class="num">12</span> 月 <span class="num">2</span> 日 NSA 发通知；同日 WireGuard 邮件列表出现「后量子 WireGuard v2」的讨论串（<span class="num">151</span> 分/<span class="num">13</span> 评论）。订阅端的 MIT 科技评论同日补了两条硬事实：Anthropic 工程师此前分解的 <span class="num">270</span> 位数，是靠 Claude 协调算力完成，并非发现新算法；DeepMind 的智能体在人类监督下在 <span class="num">1024</span> 位 RSA 系统里找到两个弱点。</p>
+  </div>
+
+  <div class="odds">
+    <div class="cap">Polymarket 隐含概率 · 口径：最近成交价 · 事件级 24 小时成交 $8.9 万</div>
+    <div class="row"><span>RSA-2048 挑战数在 2026 年底前被分解（11 月 30 日开盘为 50.5%）</span><b>1.4%</b></div>
+    <div class="row"><span>同一挑战数在 2028 年底前被分解</span><b>25.5%</b></div>
+    <div class="row"><span>密码学事件审查组（CIRG）在 12 月 7 日前宣布已分解</span><b>1.0%</b></div>
+  </div>
+
+  <h3>② 英伟达：一张传票、一次承认与一批被挪走的预算</h3>
+  <div class="plain">一家芯片公司的首席执行官在华盛顿待了一周。周二他在国会宣誓作证，周三司法部的传票送到了公司；同一周，中国三家最大的云厂商开始把明年的采购预算往本国芯片上挪。</div>
+  <div class="card">
+    <p>传票的落点很关键：知情人士称司法部要求英伟达协助一桩刑事调查，公司被当作证人，检方索取的材料涉及超微电脑产品是否被转运，以及对新加坡云服务商超速国际的调查；后者声明自己「不是、也从未是超微电脑的客户或最终用户」。英伟达的回应是配合所有信息索取要求。</p>
+    <p>听证上的口径也变了。黄仁勋承认部分产品已被转运至中国，此前他否认存在大规模走私；众议院外交委员会民主党首席议员米克斯称这是「改变说法」。他同时承认与 Megaspeed 高管黄乐存在婚外情，称未泄露危害国家安全的机密。议员马斯特等人批评他在芯片与国家安全问题上「蓄意装瞎」，以「不记得」「不知道」推脱；CNBC 记的时长接近 <span class="num">12</span> 小时，此前报道为约 <span class="num">7</span> 小时。</p>
+    <p>产业侧的动作比听证更快。腾讯正考虑把 2027 年购买、租用英伟达芯片及相关硬件预算的最多一半转向国内供应商，其原计划是至少 <span class="num">300</span> 亿元；阿里计划加码平头哥，字节扩大自研并继续向华为、寒武纪采购。国产芯片这一侧接到了配套优化：DeepSeek 的 DeepInfer 运行时更新让昇腾 950DT 的推理速度提升 <span class="num">2.75</span> 倍——这颗芯片的密集 FP8 算力约 <span class="num">1034</span> TFLOPS，只有 GB200 的约 <span class="num">17%</span>。另据 The Information，英伟达已告知部分供应商，一款可容纳 <span class="num">256</span> 颗 RTX Pro 5500 的专用服务器项目暂停。</p>
+    <p>扩张方向则伸到了轨道上。GTC DC 大会上，英伟达宣布与 SpaceX 合作把数据中心送上太空（HN <span class="num">210</span> 分/<span class="num">619</span> 评论），理由是地面数据中心面临选址、供电与社区反对；PwC 的估算是今年全球 AI 基础设施投资约 <span class="num">8000</span> 亿美元，2050 年可能到 <span class="num">1.8</span> 万亿。特朗普与黄仁勋可能在周五同台出席凤凰城台积电工厂的奠基仪式，安排取决于黄仁勋周四的参议院公开听证。</p>
+    <p>股价给出的答案是分裂的：<span class="num">12</span> 月 <span class="num">2</span> 日英伟达收 <span class="num">151.83</span> 美元、单日跌 <span class="num">3%</span>，费城半导体指数收 <span class="num">9626.80</span>、跌 <span class="num">2.6%</span>，而道指当天涨 <span class="num">0.63%</span>。</p>
+  </div>
+
+  <div class="odds">
+    <div class="cap">Polymarket 隐含概率 · 口径：最近成交价 · 事件级 24 小时成交 $23.6 万</div>
+    <div class="row"><span>黄仁勋在 2026 年底前再次宣布辞职或被免职</span><b>5.4%</b></div>
+    <div class="row"><span>同一问题在 2027 年底前</span><b>28.5%</b></div>
+  </div>
+
+  <h3>③ 两张价签：一个每秒两千两百词元的模型与一份租金预期</h3>
+  <div class="plain">亚马逊在云大会上放出一个可以免费下载的模型，讲的重点是速度和账单。同一周，一家前沿实验室被曝今年的现金消耗比原计划高出八成，融资目标往下调了一截。</div>
+  <div class="card">
+    <p>Ergo 的规格是 <span class="num">1.1</span> 万亿总参数、<span class="num">550</span> 亿激活参数，混合专家架构每个词元只激活约 <span class="num">5%</span> 的参数，支持 <span class="num">100</span> 万词元上下文与 <span class="num">12.8</span> 万词元的单次输出。分数上它排在美国开放权重模型第一：DeepSWE 为 <span class="num">74.2</span>，低于 Kimi K3.1 Pro 的 <span class="num">77.9</span>，高于 Claude Opus 5.5 的 <span class="num">71.3</span> 与 GPT-6 Astra 的 <span class="num">71.2</span>；终端科学任务 Terminal-Bench Science 0.1 只有 <span class="num">21.3</span>，而 GPT-6 Astra 是 <span class="num">67.9</span>。</p>
+    <p>真正被强调的是账：Trainium3 上标准输出每秒 <span class="num">400</span> 词元，Trainium3SR 把 Trainium3 与一颗基于 SRAM 的专用芯片拼在一起，分别处理预填充与解码，把速度抬到每秒 <span class="num">2200</span> 词元；Bedrock 定价是每百万输入词元 <span class="num">1</span> 美元、输出 <span class="num">3</span> 美元；官方称单个任务平均 <span class="num">14.3</span> 分钟、<span class="num">1.41</span> 美元，比 Kimi K3.1 Pro 快 <span class="num">50%</span>、便宜约 <span class="num">10%</span>。发布帖在 HN 拿到 <span class="num">1770</span> 分/<span class="num">685</span> 评论，是当天第二高分帖。</p>
+    <p>同一周的钱变紧了。OpenAI 今年现金消耗预计 <span class="num">450</span> 亿美元，比 2 月预测的 <span class="num">250</span> 亿高出 <span class="num">80%</span>，2027 年预计再消耗约 <span class="num">400</span> 亿；第三季度含股权薪酬的经营亏损为 <span class="num">135</span> 亿。融资计划从 1.4 万亿估值募 300 亿，改为 1.25 万亿估值募最多 <span class="num">200</span> 亿。</p>
+    <p>算力的租金被做成了可以直接读的盘口。Ornn 的 H100 十二月均价高于每小时 <span class="num">3.00</span> 美元定价 <span class="num">51.5%</span>，高于 <span class="num">3.50</span> 美元只有 <span class="num">6.0%</span>；B300 在 2027 年 1 月高于每小时 <span class="num">11.50</span> 美元定价 <span class="num">42.5%</span>。两个盘的事件级成交分别是 <span class="num">47.0</span> 万与 <span class="num">6.8</span> 万美元，说明这不是无人问津的小市场。</p>
+  </div>
+
+  <div class="odds">
+    <div class="cap">Polymarket 隐含概率 · 口径：最近成交价 · 事件级 24 小时成交见各行</div>
+    <div class="row"><span>H100 十二月均价高于每小时 3.00 美元（24 小时成交 $47.0 万）</span><b>51.5%</b></div>
+    <div class="row"><span>B300 在 2027 年 1 月均价高于每小时 11.50 美元（$6.8 万）</span><b>42.5%</b></div>
+    <div class="row"><span>Anthropic 在 12 月 31 日前被纳入纳斯达克 100（$639）</span><b>91.5%</b></div>
+  </div>
+
+  <h3>④ 写代码的人：一个类型检查器、上千个仓库与一座「工厂」</h3>
+  <div class="plain">一个用 Rust 重写的 Python 类型检查器成了某家公司内部的默认工具，快得让维护者自己都感到意外。同一天，一家游戏公司用四份下架通知删掉上万个代码仓库；还有两篇博客在讲同一件事——把工作流程包得越厚，换一代模型就被冲掉一次。</div>
+  <div class="card">
+    <p>Ty 1.0 的账写得很细：Astral 用 Rust 写的 Python 类型检查器与语言服务器，现已成为 OpenAI 内部默认工具，覆盖数百万行关键 Python 代码；内部迁移后中位提速 <span class="num">24</span> 倍、内存峰值下降 <span class="num">73%</span>；在 <span class="num">18</span> 个生态项目里有 <span class="num">16</span> 个最快，几何平均比 Pyrefly 快 <span class="num">1.46</span> 倍、比 Zuban 快 <span class="num">3.56</span> 倍（HN <span class="num">706</span> 分/<span class="num">159</span> 评论）。</p>
+    <p>版权那一侧的数字更极端。博主 Mubelotix 只是 fork 了一个叫 VIctory 的重编译项目，没写过一行代码、没编译过一次，仓库仍被 Take-Two 的 DMCA 通知下线；GitHub 在四份通知里共移除了约 <span class="num">10100</span> 个仓库，其中 11 月 24 日先下架 Leonida 网络 <span class="num">3007</span> 个，一周后又处理了 VIctory 的约 <span class="num">2700</span> 个与 VIctory-NVIDIA 的约 <span class="num">3400</span> 个（HN <span class="num">337</span> 分/<span class="num">274</span> 评论，发布约十小时后掉出前 100，分数取首次拉取）。</p>
+    <p>关于工作流程的两篇文章在同一天上榜。「The Bitter Lesson Ate Your AI Factory」（HN <span class="num">331</span> 分/<span class="num">264</span> 评论）引用了几组实测：Dan Luu 在让智能体实现 Zstd 时试了 <span class="num">26</span> 条测试指令，结果「不加任何额外指令」表现高于平均，流行的技能反而更差；Kun Chen 测出要求智能体做 TDD 会变差；DeepSWE 上接近裸跑的 mini-swe-agent 与 Claude Code、Codex CLI 持平。「The Moat is Sinking」（HN <span class="num">294</span> 分/<span class="num">317</span> 评论）从另一个方向讲同一件事：工程师摸索出的编排经验最终会被吸进模型，算力正在变成工程产能。</p>
+    <p>零散的几条也指向工具与政策：npm 在 9 月的月下载量突破 <span class="num">1</span> 万亿次（<span class="num">44</span> 分/<span class="num">23</span> 评论）；GameMaker 宣布采纳 Godot 的 AI 贡献政策（<span class="num">182</span> 分/<span class="num">177</span> 评论）；Linux 内核邮件列表出现一个标题为「修掉大量 AI 风格问题」的 squashfs 补丁（<span class="num">231</span> 分/<span class="num">191</span> 评论）。订阅端的博客圈在写同一类感受：许愿式编程、不要只用一个工具写稿、不想再折腾 AI。</p>
+  </div>
+
+  <h3>⑤ 科技科研前沿：一块石头、一层玻璃与一张银河地图</h3>
+  <div class="plain">一块来自小行星的石头里查出了只有生命化学才会大量制造的分子；一只脱水的缓步动物把细胞内部变成了像玻璃一样的状态；一台欧洲的望远镜交出了迄今最细的银河地图。同一天，一组物理学家把电子拴在了一层固态的稀有气体上。</div>
+  <div class="card">
+    <p>贝努小行星的样品里检出甲基与乙基磷酸酯，这是首次在天然样品中给出非生物磷酸化的证据，论文认为它支持生命起源前的化学路径（Nature，<span class="num">12</span> 月 <span class="num">2</span> 日上线）。同一批上线的工作还有：缓步动物在完全脱水多年后复活，机制是让细胞内部进入类似玻璃的状态；Gaia 天文台发布迄今最详细的银河系图，包含此前隐藏的黑洞与一批新行星；一个晶圆级的 III–V 材料与氮化硅集成的量子光子平台，同时解决了层间耦合损耗与量产问题。</p>
+    <p>量子硬件这一侧，西湖大学李新浩团队把电子悬浮在固态氖表面做成量子比特，两项成果分别发表于 Nature Physics 与 Nature Electronics。可读的数字是：工作频率约 <span class="num">5</span> GHz 的电子，在 <span class="num">400</span> 毫开尔文下仍有超过 <span class="num">1</span> 微秒的回波相干时间——相比常见量子比特的 <span class="num">10</span> 毫开尔文温区，这是把工作温度抬高了一个量级，对冷却功率是实质性减负；团队 2024 年已把相干时间推到约 <span class="num">0.1</span> 毫秒，单比特门保真度 <span class="num">99.97%</span>。另一项工作用电子的电荷噪声谱证明，固态氖对环境的屏蔽能力与先进制程的纯净半导体相当。</p>
+    <p>气候这一侧有两条硬记录。哥白尼气候变化服务中心的数据显示，<span class="num">11</span> 月 <span class="num">1</span> 日至 <span class="num">29</span> 日全球平均地表气温比工业化前高 <span class="num">2.05</span>℃，是有记录以来首个单月突破 <span class="num">2</span>℃ 的月份；《环境研究通讯》的一项归因研究认为，全球变暖让本轮厄尔尼诺的发生概率提高到工业化前气候条件下的 <span class="num">6</span> 倍，Nature 的报道则把太平洋异常暖水与海鸟、海狮的大规模死亡直接连起来。</p>
+    <p>由众包完成的科学也上了榜：加州大学圣迭戈分校与麦吉尔大学用《无主之地 3》里的一个科学小游戏收集了 <span class="num">2</span> 万多名玩家的数据，训练出的 AI 找到两种与炎症性肠病相关的微生物特征（HN <span class="num">375</span> 分/<span class="num">144</span> 评论）。另一项被讨论的是蛋壳的悖论——既能抗外力又足够脆，让雏鸟啄破（Nature 新闻，同篇提到用微波制造水泥可削减建筑排放）。</p>
+  </div>
+
+  <h3>⑥ AI 与人的边界：一个虚拟细胞、一道几何题与一封辞职帖</h3>
+  <div class="plain">一个模型在计算机里替科学家筛药，另一个模型在六页纸上给出一道搁了七十年的几何难题的答案；同一天，一位工程师写下辞职说明，说公司为了安全而必须领先，这件事本身让竞赛更难停下来。</div>
+  <div class="card">
+    <p>CellGemma 是 DeepMind 开源、基于 Gemma 4 E4B 构建的细胞扰动预测模型，有效参数 <span class="num">45</span> 亿，一张普通显卡就能跑。训练用了超过 <span class="num">5.64</span> 亿个单细胞状态，覆盖小分子药物、细胞因子、CRISPR 编辑与真实患者肿瘤数据；在官方公布的 <span class="num">32</span> 项基准里全部超过「群体平均响应」基线，是唯一做到这一点的模型。它已经在真实实验室里用上：为实体瘤的 CAR-T 疗法筛出了候选增敏药物（HN <span class="num">558</span> 分/<span class="num">108</span> 评论）。</p>
+    <p>几何那一道是三维哈德维格覆盖猜想：任意三维凸体，最多需要 <span class="num">8</span> 个同形状缩小副本就能完全覆盖。Google Research 与 UIUC 的论文把核心证明压到约 <span class="num">6</span> 页，几乎全用初等几何工具；框架由 Gemini 4 Carbon 在极少人工干预下搭出，随后用 Lean 4 完成形式化验证。此前这一上界在数十年里从 <span class="num">34</span> 一路压到 <span class="num">20</span>、<span class="num">16</span>，2023 年才推进到 <span class="num">14</span>。</p>
+    <p>同一天还有两条相反的信号。前 Anthropic 员工 Shaya Zarkesh 在 X 上说明离职原因：公司认为出于安全必须保持领先，这种观念「不仅加速了竞赛，还让控制变得更难」（<span class="num">12</span> 月 <span class="num">2</span> 日）。参议员桑德斯称 AI 已构成国家紧急状态，呼吁暂停开发并禁止超级智能。而订阅端的技术报道在往另一边走：犹他大学的仿生手试验里，受试者 Avi 是第九位参与者、也是第一位把设备带回家独立使用的人，事故后十七年他用过约七种假肢，研究要回答的正是长期使用会不会改变大脑。</p>
+  </div>
+
+  <div class="odds">
+    <div class="cap">Polymarket 隐含概率 · 口径：最近成交价 · 事件级 24 小时成交 $10.5 万</div>
+    <div class="row"><span>2026 年底拥有最佳 AI 模型的是 Google</span><b>86.5%</b></div>
+    <div class="row"><span>同一问题的 Anthropic 档</span><b>9.5%</b></div>
+    <div class="row"><span>同一问题的 OpenAI 档</span><b>2.3%</b></div>
+  </div>
+
+  <h3>⑦ 地缘政治：海峡、导弹与一场没谈成的协议</h3>
+  <div class="plain">海峡里的爆炸声没有停，华盛顿和德黑兰各说一套。以色列的组阁谈判从僵局走到「轮流担任总理」的提议；朝鲜领导人连续第二天在北京，下午乘专列离开。</div>
+  <div class="card">
+    <p>《纽约时报》引美国官员的说法给出了此前没公开的量级：11 月中旬至月底，伊朗无人机与导弹袭击了至少 <span class="num">15</span> 艘在美军护航下试图驶离海峡的商船，部分船只受损后失去动力；美军平均每天拦截十几架无人机，最近 <span class="num">72</span> 小时损失 <span class="num">3</span> 架（<span class="num">2</span> 架 MQ-1C 灰鹰、<span class="num">1</span> 架 MQ-9 死神），11 月共损失 <span class="num">8</span> 架；自 <span class="num">2</span> 月 <span class="num">28</span> 日以来累计 <span class="num">69</span> 架，约占死神机队的四分之一，每架造价超过 <span class="num">2000</span> 万美元。五角大楼已从其他战区调拨无人机补缺。伊朗革命卫队当天的回应是：如果美国声称海峡开放，就应邀请国际记者到现场见证。</p>
+    <p>以色列这一侧，内塔尼亚胡再次向艾森科特提议组建联合政府、轮流担任总理，利库德集团此前否认过同类说法；艾森科特指责他借「团结」之名制造分裂，以方同日拆除约旦河西岸 <span class="num">8</span> 处「非法定居点」。乌克兰方面，基辅当天受伤人数增至 <span class="num">47</span> 人、<span class="num">26</span> 人住院，英国驻乌大使官邸被弹片击中，泽连斯基称俄方发射 <span class="num">40</span> 枚导弹；北约明确反对在乌克兰上空击落俄罗斯导弹。</p>
+    <p>亚洲两条线同时升温。中国解放军东部战区称在东海相关空域组织军机战备巡航，是对日方「近期一系列侵权挑衅活动的必要回应」，日本本月将修订三份安保文件。朝鲜方面，金正恩与习近平连续第二天会面，蔡奇陪同参访中央党校，当天下午 <span class="num">2</span> 时许乘专列离开北京。台湾的国民党在九合一选举中从 <span class="num">14</span> 席降到 <span class="num">11</span> 席，党主席郑丽文率党务高层鞠躬道歉；民进党则在五天内新增 <span class="num">2264</span> 人入党，<span class="num">40</span> 岁以下超过七成。</p>
+    <p>盘口把两场冲突分开定价，方向相反：以伊停火维持到 <span class="num">12</span> 月 <span class="num">31</span> 日的概率从一周前的 <span class="num">73.0%</span> 升到 <span class="num">77.5%</span>；美伊「有效停火」维持到同一天的概率，从 <span class="num">11</span> 月 <span class="num">30</span> 日开盘的 <span class="num">50.5%</span> 掉到 <span class="num">24.5%</span>。霍尔木兹通行恢复正常（年底前）只剩 <span class="num">1.6%</span>，本周有 <span class="num">14</span> 艘以上船只通过的概率是 <span class="num">78.5%</span>——这说明市场认为「少量通行」会维持，而「恢复正常」不会。</p>
+  </div>
+
+  <div class="odds">
+    <div class="cap">Polymarket 隐含概率 · 口径：最近成交价 · 事件级 24 小时成交见各行</div>
+    <div class="row"><span>以伊停火维持到 12 月 31 日（24 小时成交 $75.4 万）</span><b>77.5%</b></div>
+    <div class="row"><span>美伊有效停火维持到 12 月 31 日（$28.9 万）</span><b>24.5%</b></div>
+    <div class="row"><span>霍尔木兹通行在 12 月 31 日前恢复正常（$2.3 万）</span><b>1.6%</b></div>
+    <div class="row"><span>本周（11 月 30 日起）有 14 艘以上船只通过海峡（$5732）</span><b>78.5%</b></div>
+  </div>
+
+  <h3>⑧ 一位股神与两家车企</h3>
+  <div class="plain">一位九十六岁的投资人在周二去世。他让一家中国车企在没人看好的时候拿到了钱，那家车企在第二天发文悼念。同一周，一家美国车企宣布关掉在德国最后一座整车厂，理由是看不到盈利的路径。</div>
+  <div class="card">
+    <p>伯克希尔·哈撒韦在 <span class="num">12</span> 月 <span class="num">1</span> 日公告，荣誉董事长沃伦·巴菲特当天平静离世，享年 <span class="num">96</span> 岁；首席执行官格雷格·阿贝尔撰写悼文。CNBC 的讣闻给出的坐标是：他把「买入并持有」做成了一套方法，投资跨度从可口可乐到 IBM、保险、媒体、铁路与地产，并承诺捐出 <span class="num">99%</span> 的财富。苹果把首页换成了纪念（HN <span class="num">268</span> 分/<span class="num">82</span> 评论），库克、盖茨、纳德拉先后发文。</p>
+    <p>与中国有关的那一段数字更具体：<span class="num">2008</span> 年金融危机加剧之际，伯克希尔旗下子公司以 <span class="num">18</span> 亿港元买入比亚迪约 <span class="num">10%</span> 的股份，当时比亚迪主要做充电电池与手机零部件。比亚迪 <span class="num">12</span> 月 <span class="num">2</span> 日发文悼念，同一天公布 <span class="num">11</span> 月销量 <span class="num">50.02</span> 万辆、同比增长 <span class="num">4%</span>，是约两年来单月首次超过 <span class="num">50</span> 万；其中纯电 <span class="num">32.25</span> 万辆（<span class="num">+36%</span>）、插混 <span class="num">17.06</span> 万辆（<span class="num">-28%</span>）、海外 <span class="num">17.25</span> 万辆（<span class="num">+31%</span>）。</p>
+    <p>慈善午餐是另一条被反复引用的线：<span class="num">2000</span> 年起举办，累计筹得约 <span class="num">8020</span> 万美元，其中拍卖成交约 <span class="num">6220</span> 万，另有他今年额外作出的约 <span class="num">1800</span> 万配对捐款。四位中国竞拍者的价格是段永平 <span class="num">62.01</span> 万、赵丹阳 <span class="num">211.01</span> 万、朱晔 <span class="num">234.57</span> 万、孙宇晨 <span class="num">456.78</span> 万美元。</p>
+    <p>同一天的另一条产业新闻方向相反。福特宣布 <span class="num">2028</span> 年 <span class="num">6</span> 月停止科隆工厂的整车生产，此后只做零部件，影响约 <span class="num">2300</span> 个岗位；福特在德国的造车史始于 <span class="num">1926</span> 年 <span class="num">4</span> 月从柏林西港下线的第一辆 T 型车。中国车企在往外出：<span class="num">11</span> 月比亚迪海外销量占比升到 <span class="num">35%</span>，中国品牌汽车预计占明年英国新车销量的四分之一。市场当天的反应很平静，伯克希尔 A、B 两类股票涨 <span class="num">0.79%</span>。</p>
+  </div>
+
+  <div class="hn-headline">
+    <div class="rank">Headline of the Day</div>
+    <h4>Warren Buffett has died</h4>
+    <div class="stats">2065 points / 833 comments · 来源：CNBC</div>
+    <p>这条帖于周二深夜发出，是当日全站最高分，比第二名高出一截。它的实质不在分数：讣闻把「买入并持有」拆成了可核对的投资清单——从可口可乐、IBM 到保险与铁路，以及把 99% 财富捐出的承诺。它与订阅端同日交叉印证得很紧：伯克希尔的公告、阿贝尔的悼文、比亚迪的悼念、四位中国竞拍者的慈善午餐价格，都能各自对上。当日分数最高的三条分别是这条讣闻（2065）、亚马逊 Ergo 发布帖（1770）与 NSA 后量子通知（1361）；后两条已分别在第③段与第①段展开，因此头条仍给了讣闻。</p>
+  </div>
+
+  <h3>⑨ 人文与社会：一位演员、一份治理通知与一次清查通报</h3>
+  <div class="plain">一位演了六十年的英国演员去世；一份治理通知点名了几种题材；一位刚退居二线的省委原书记被查，另一名省级政府原主席同日宣判。东京一个车站的监控，记录下一起推人案。</div>
+  <div class="card">
+    <p>迈克尔·凯恩 <span class="num">12</span> 月 <span class="num">1</span> 日在伦敦家中去世，享年 <span class="num">93</span> 岁。履历按年份排开是 <span class="num">1966</span> 年的《阿尔菲》、<span class="num">1986</span> 年凭《汉娜姐妹》拿奥斯卡最佳男配角，此后是诺兰电影里的管家（HN <span class="num">739</span> 分/<span class="num">191</span> 评论）。</p>
+    <p>广电总局 <span class="num">12</span> 月 <span class="num">1</span> 日召开微短剧专项治理推进会，部署八方面举措：大幅降低「霸总」「重生」「逆袭」「甜宠」「穿越」等内容占比，推荐算法不得优先推送、加权加热，搜索算法不得刻意优先展示，年底前全面取消「看剧送现金」。通报的数据是：今年以来全网下线有害低俗微短剧 <span class="num">19.5</span> 万部次、清理同质化作品 <span class="num">28</span> 万部次、有害引流素材超 <span class="num">95</span> 万条、不良弹幕与评论超 <span class="num">4400</span> 万条。平台侧的体量是红果 7 月日活 <span class="num">1.68</span> 亿、9 月去重总用户 <span class="num">4.3</span> 亿，网传 12 月拟下架约 <span class="num">15</span> 万部。</p>
+    <p>反腐同日出两条。湖南省委原书记沈晓明被查，他 <span class="num">63</span> 岁、儿科医生出身，曾任上海市副市长、教育部副部长、海南省省长与省委书记，今年 <span class="num">10</span> 月卸任湖南省委书记、<span class="num">11</span> 月 <span class="num">6</span> 日转任全国人大社会建设委员会副主任委员，履新不到一个月；他是今年第 <span class="num">62</span> 名被通报调查的中管干部。内蒙古自治区政府原主席王莉霞因受贿 <span class="num">1.44</span> 亿余元一审被判无期徒刑，法院认定其有未遂情节、重大立功与退赃表现。</p>
+    <p>公共卫生这一侧，重庆的艾滋病防治条例 <span class="num">12</span> 月 <span class="num">1</span> 日施行，核心是「双轨告知」：感染者应告知配偶、性伴侣与申请结婚登记对方，未履行的医疗卫生机构有权告知；广东、云南、浙江、新疆、广西、吉林、陕西、江苏等多省已有类似规定。司法侧，最高检与公安部联合发布 <span class="num">35</span> 条意见，规范刑事诉讼中的查封、扣押、冻结。</p>
+    <p>两起社会事件补上细节。东京中央区 JR 马喰町站 <span class="num">11</span> 月 <span class="num">30</span> 日 <span class="num">18</span> 时 <span class="num">40</span> 分许，一名 <span class="num">19</span> 岁女大学生被人从站台推下、遭列车撞击死亡，警视厅公布嫌犯为 <span class="num">20</span> 岁中国籍语言学校学生张雨轩，供述称「特意选择了没有安装屏蔽门的车站」。教育侧有一项可量化的研究：哈佛教育政策研究中心与达特茅斯、NWEA 跟踪 <span class="num">49</span> 个州与华盛顿特区 <span class="num">330</span> 万名学生、<span class="num">4600</span> 所学校，发现把手机锁进袋子的学校每年成绩增长多 <span class="num">0.01</span> 个标准差，约等于多出 <span class="num">1</span> 至 <span class="num">2</span> 周学习时间（HN <span class="num">157</span> 分/<span class="num">93</span> 评论）。</p>
+  </div>
+
+  <h3>⑩ 直面批判：一份月度清单、一个县的教育局与一间洗浴中心</h3>
+  <div class="plain">一份月度统计列出了上个月被删掉的文章；一个县的教育局把已经站上讲台的老师退了回去；一间洗浴中心的事故，在传闻与辟谣之间只剩两句话。</div>
+  <div class="card">
+    <p>中国数字时代的 404 文库月度统计给出了 <span class="num">11</span> 月的数：测试发现 <span class="num">39</span> 篇墙内文章被删，话题集中在景树仁讨薪获刑、张文斌被跨省、延安大学副教授自杀事件，另有劳工权益、灵活就业、远洋捕捞等；项目累计收录 <span class="num">2785</span> 篇。清单里可核对的具体条目包括《谷雨实验室｜香港大火一周年：回不去的家》《财新｜兰州四狱警因故意伤害获刑 13 年前殴打致死服刑者》《合作与劳动｜三百名华工被骗至芬兰做工》。</p>
+    <p>贵州紫云自治县的事更具体。教育局 <span class="num">2025</span> 年 <span class="num">10</span> 月发引才公告招 <span class="num">52</span> 名教师，岗位写明「正式在编」、月薪 <span class="num">5100</span> 元、违约金 <span class="num">1</span> 万元；最终 <span class="num">21</span> 人于 <span class="num">8</span> 月底到岗。上了三个月课后，<span class="num">11</span> 月初 <span class="num">9</span> 人获准入编（其中 <span class="num">8</span> 名研究生），其余 <span class="num">12</span> 人收到口头「不能聘用」通知，三个月工资一分未发。县政法委 <span class="num">11</span> 月 <span class="num">10</span> 日核实的结果是「尚有编制名额」。给出的两条路是转两年合同制临聘，或解约拿钱：总额五万多元里含欠薪与未签书面合同的补偿，真正带赔偿性质的约 <span class="num">3</span> 万元；其中一位因怀孕未按时体检的老师只测算到 <span class="num">8000</span> 多元。</p>
+    <p>哈尔滨这条只剩两端。网传的警情通报称一家洗浴中心 <span class="num">11</span> 月 <span class="num">29</span> 日发生一氧化碳中毒、造成 <span class="num">34</span> 人死亡，黑龙江省委网信办随后只发了「谣言」二字并配上打标签的截图；「哈尔滨洗浴中心」仍冲上热搜，涉事门店对记者的说法是水箱坏了。原始报道被全网删除后，可核对的只剩辟谣本身。</p>
+  </div>
+
+  <h3>⑪ 区块链与加密市场：价格小幅回落，一条管道还是断的</h3>
+  <div class="plain">比特币在这一天里小幅回落，稳定币占比继续往上走。长期跟踪链上数据的那个订阅源，最新一条消息仍停在上个月。</div>
+  <div class="card">
+    <p>价格这一侧，比特币 <span class="num">12</span> 月 <span class="num">2</span> 日 <span class="num">21</span> 时（UTC）读数 <span class="num">59101.74</span> 美元，以太坊 <span class="num">1656.41</span> 美元；稳定币占比 <span class="num">8.570</span>，高于前一日的日线读数 <span class="num">8.521</span>。把上周五接上来，比特币从 <span class="num">59872.5</span> 到 <span class="num">59101.74</span>，一周跌 <span class="num">1.3%</span>。期权日报同一天的口径略有差异：稳定币占比 <span class="num">8.496</span>（四小时柱，<span class="num">16</span> 时 UTC）、比特币 <span class="num">59729</span>，比特币 ETF 收 <span class="num">33.72</span>、跌 <span class="num">1.36%</span>——两处时间戳不同，这里各自注明。</p>
+    <p>消息面偏基础设施。香港交易所宣布在旗下 Core Climate 完成碳信用代币化试点，通过两名用户的一宗场外交易完成结算，是其多元资产代币化平台的一步；这与前一天 Base 把抗量子安全列为 2027 年重点、Everest 升级为钱包引入新安全机制，方向一致。</p>
+    <p>数据可用性这条仍是断的。吴说的解析错误计数已累积到 <span class="num">167</span> 次，最新入库条目停在 <span class="num">11</span> 月 <span class="num">24</span> 日，而抓取时间仍在正常刷新——这意味着加密段这一周只能靠已入库条目、行情读数与盘口交叉印证，不能把「该源没更新」读成市场没消息。</p>
+  </div>
+
+  <div class="odds">
+    <div class="cap">Polymarket 隐含概率 · 口径：最近成交价 · 事件级 24 小时成交见各行</div>
+    <div class="row"><span>比特币在 12 月 3 日高于 60,000 美元（$21.5 万）</span><b>32.5%</b></div>
+    <div class="row"><span>比特币 12 月内触及 65,000 美元（$29.1 万）</span><b>45.5%</b></div>
+    <div class="row"><span>比特币 12 月内跌到 55,000 美元（$29.1 万）</span><b>56.5%</b></div>
+  </div>
+
+  <h3>⑫ 期权与市场走势（通俗版）</h3>
+  <div class="plain">这周五到期的合约只剩两个交易日。标普的 ETF 收在一个很挤的位置上，头顶有一大块厚垫子，脚下是一串没有缓冲的坑；纳指那一只更脆，离最近的坑只差不到一个百分点。</div>
+  <div class="card">
+    <p>标普 500 的 ETF 收在 <span class="num">739.01</span>，当天跌 <span class="num">0.01%</span>，主要活动区 <span class="num">733</span> 到 <span class="num">745</span>。上方 <span class="num">740</span> 一格是最大的减震块（<span class="num">+$296.1M</span>，占全部风险的 <span class="num">11.0%</span>），<span class="num">740</span> 到 <span class="num">750</span> 十一个价位连成 <span class="num">+$1,838.7M</span>，涨上去会走得慢；但现价 <span class="num">739</span> 自己那一格是 <span class="num">-$52.9M</span>，多空分界在 <span class="num">740.7</span>，现价刚好压在下方。脚下 <span class="num">735</span>、<span class="num">730</span>、<span class="num">725</span>、<span class="num">720</span> 连续四口坑（<span class="num">-52.8M</span>、<span class="num">-56.2M</span>、<span class="num">-59.7M</span>、<span class="num">-82.6M</span>），中间没有正垫。换句话说，跌破 740 这一带会先去 735，再到 730，一路都滑得很快。</p>
+    <p>纳指 100 的 ETF 收在 <span class="num">666.37</span>，当天跌 <span class="num">0.54%</span>，活动区 <span class="num">657</span> 到 <span class="num">676</span>。<span class="num">670</span> 一格 <span class="num">+$145.2M</span>（<span class="num">15.0%</span>）是全链最厚，在现价上方 <span class="num">0.54%</span>；脚下 <span class="num">662</span> 就是一口 <span class="num">-$41.5M</span> 的坑，只差 <span class="num">0.66%</span>，再下 <span class="num">655</span>（<span class="num">-23.1M</span>）、<span class="num">650</span>（<span class="num">-72.3M</span>，下方最厚）。跌出 <span class="num">656.4</span> 就是连续加速。</p>
+    <p>三条背景里，美债最偏空：十年期收益率 <span class="num">5.076%</span>，比前一天收盘高 <span class="num">1.0</span> 个基点、比上周五高 <span class="num">14.0</span> 个基点；美元指数 <span class="num">104.836</span> 再创本轮新高。黄金是当天五只里唯一明显上涨的（<span class="num">335.47</span>，<span class="num">+1.47%</span>），但引力位在 <span class="num">332</span>、上方 <span class="num">340</span> 有盖子，属于底部修复。加密中性偏弱：比特币 ETF <span class="num">33.72</span>，<span class="num">33.5</span> 有垫子、<span class="num">34.5</span> 是厚盖子，中间几乎是空的。</p>
+    <p>指数当天的收盘是：标普 500 <span class="num">7401.41</span>（跌 <span class="num">0.04%</span>）、纳斯达克综合 <span class="num">24689.01</span>（跌 <span class="num">0.45%</span>）、道指 <span class="num">51257.38</span>（涨 <span class="num">0.63%</span>）、恐慌指标 <span class="num">18.37</span>。合起来读，这一周没有方向、只有区间：标普偏中性、纳指偏下、美债偏压。</p>
+  </div>
+
+  <h3>⑬ 一周回顾</h3>
+  <div class="plain">到周三收盘，这一周走了三个交易日。几条线各自有方向：指数在往上抬，费城半导体那条线最陡；密码学那条线从传闻走到官方通知；海峡那条线越走越紧，而和平谈判那条线在往回退。</div>
+  <div class="card">
+    <p><b>市场：三个指数与一条更陡的半导体线。</b>上周五收盘到周三收盘，标普 500 从 <span class="num">7297.49</span> 升到 <span class="num">7401.41</span>（涨 <span class="num">1.4%</span>），纳斯达克综合从 <span class="num">24129.50</span> 升到 <span class="num">24689.01</span>（涨 <span class="num">2.3%</span>），道指从 <span class="num">50774.94</span> 升到 <span class="num">51257.38</span>（涨 <span class="num">1.0%</span>）；费城半导体指数从 <span class="num">9186.71</span> 升到 <span class="num">9626.80</span>（涨 <span class="num">4.8%</span>），恐慌指标从 <span class="num">23.81</span> 降到 <span class="num">18.37</span>。英伟达反而是例外：整周从 <span class="num">150.49</span> 到 <span class="num">151.83</span> 只涨 <span class="num">0.9%</span>，因为周三单日跌了 <span class="num">3%</span>。</p>
+    <p><b>利率：加息被写进价格，异议人数也被定价。</b>Polymarket 对 12 月加息 <span class="num">25</span> 个基点的定价是 <span class="num">95.4%</span>（一周前 <span class="num">93.5%</span>），维持不变 <span class="num">0.95%</span>，加息 <span class="num">50</span> 个基点以上 <span class="num">3.6%</span>，降息两档合计不足 <span class="num">0.3%</span>；事件级 24 小时成交 <span class="num">531</span> 万美元，仍是全站最活跃的宏观盘。「会议无人反对」的定价是 <span class="num">58.5%</span>，一人反对 <span class="num">23.6%</span>。十年期收益率这一周从 <span class="num">4.936%</span> 升到 <span class="num">5.076%</span>。</p>
+    <p><b>密码学：从一篇只写着脏话的博客，到一份政府通知。</b>起点是 <span class="num">11</span> 月 <span class="num">26</span> 日，中段是 <span class="num">21</span> 位密码学家在 <span class="num">11</span> 月 <span class="num">30</span> 日的首份评估，落点是四篇 <span class="num">541</span> 页论文、一套 Lean 形式化，以及 <span class="num">12</span> 月 <span class="num">2</span> 日 NSA 的迁移通知。「RSA-2048 在 2026 年底前被分解」的盘口从 <span class="num">11</span> 月 <span class="num">30</span> 日开盘的 <span class="num">50.5%</span> 掉到 <span class="num">1.35%</span>，<span class="num">2028</span> 年底档从 <span class="num">11</span> 月 <span class="num">30</span> 日的 <span class="num">49.5%</span> 回落到 <span class="num">25.5%</span>。</p>
+    <p><b>AI：一周里发布了四个模型，其中两个是开源的。</b>亚马逊 Ergo（<span class="num">1.1</span> 万亿参数，开放权重）、智谱 GLM-5.4（Loop Transformer 架构，<span class="num">100</span> 万词元上下文，首日上线 Mistral Cloud、OpenRouter、Databricks、Snowflake）、Google 的 Gemini 4 Live（响应速度提升逾 <span class="num">3</span> 倍，新增主动视频监测）、OpenAI 的 GPT-6.2 Cyber（英国监管机构测出网络攻击能力「重大跃升」）。钱这一侧相反：OpenAI 今年烧 <span class="num">450</span> 亿美元，融资目标从 300 亿降到 200 亿。</p>
+    <p><b>地缘：一场冲突越线，另一场还在维持。</b>以伊停火维持到年底的定价从 <span class="num">73.0%</span> 升到 <span class="num">77.5%</span>，美伊「有效停火」从 <span class="num">50.5%</span> 掉到 <span class="num">24.5%</span>；霍尔木兹年底前恢复正常的定价从一周前的 <span class="num">2.75%</span> 掉到 <span class="num">1.6%</span>。同一周内，美军在 <span class="num">72</span> 小时里损失 <span class="num">3</span> 架无人机，累计损失达到 <span class="num">69</span> 架。</p>
+    <p><b>中国：一天里两条反腐通报与一份治理通知。</b>沈晓明被查，成为今年第 <span class="num">62</span> 名中管干部；王莉霞因受贿 <span class="num">1.44</span> 亿元被判无期；广电总局对微短剧提出八方面治理举措；重庆的艾滋病「双轨告知」条例开始施行。经济这一侧，比亚迪 <span class="num">11</span> 月销量重回 <span class="num">50</span> 万辆，福特宣布关掉德国最后一座整车厂。</p>
+  </div>
+
+  <footer>
+    数据来源：Miniflux 订阅聚合（11 个源，覆盖 12 月 1 日至 12 月 3 日 06:00，含已读与未读 1472 条）· Hacker News 前 100 名 · Polymarket 热点榜（24 小时成交量前 20，剔除体育盘）与按主题检索的同题市场 · 期权日报（2026-12-03，覆盖美东 12 月 2 日收盘）。<br>
+    由 pi 自动生成 · 今日窗口内 785 条未读已全部标记为已读。
+  </footer>
+</div>
+</body>
+</html>
