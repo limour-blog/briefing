@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日简报 · 2026-12-04</title>
+<style>
+  :root { --bg:#faf9f7; --card:#fff; --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e5e0; --accent:#b5492e; --accent-soft:#f6e8e2; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.8; padding:40px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { border-bottom:3px solid var(--ink); padding-bottom:18px; margin-bottom:24px; }
+  header .kicker { font-size:13px; letter-spacing:.2em; color:var(--muted); text-transform:uppercase; }
+  header h1 { font-size:30px; font-weight:800; margin:6px 0 2px; }
+  header .meta { font-size:13px; color:var(--muted); }
+  .lead { background:var(--ink); color:#fff; border-radius:10px; padding:18px 22px; font-size:15px; margin-bottom:36px; }
+  .lead b { color:#f0b09a; }
+  h3 { font-size:18px; font-weight:800; margin:40px 0 12px; padding-left:12px; border-left:4px solid var(--accent); }
+  .plain { background:var(--accent-soft); border-radius:10px; padding:14px 20px; font-size:14.5px; color:#5c3a2b; margin-bottom:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 24px; font-size:14.5px; }
+  .card p { margin-bottom:12px; } .card p:last-child { margin-bottom:0; }
+  .card .num { color:var(--accent); font-weight:700; }
+  .odds { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 20px; font-size:13.5px; margin-bottom:12px; }
+  .odds .cap { font-size:12px; letter-spacing:.08em; color:var(--muted); margin-bottom:6px; }
+  .odds .row { display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px dashed var(--line); }
+  .odds .row:last-child { border-bottom:none; }
+  .odds .row b { color:var(--accent); font-weight:700; white-space:nowrap; }
+  .hn-headline { background:var(--ink); color:#fff; border-radius:10px; padding:22px; margin-top:12px; }
+  .hn-headline .rank { font-size:12px; letter-spacing:.15em; color:#d9a08d; text-transform:uppercase; }
+  .hn-headline h4 { font-size:19px; font-weight:800; margin:6px 0 4px; line-height:1.4; }
+  .hn-headline .stats { font-size:12.5px; color:#c9c9c9; }
+  .hn-headline p { font-size:14px; color:#e8e8e8; margin-top:10px; }
+  footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Daily Briefing</div>
+    <h1>每日简报</h1>
+    <div class="meta">2026 年 12 月 4 日 · 周五 · 订阅聚合 + Hacker News + Polymarket 融合</div>
+  </header>
+<div class="lead"><b>一句话：</b>MiniMax 公布新模型但权重尚待发布，Cloudflare 提前加密升级期限，比特币大幅下跌，美国官方就业报告将在今晚公布。</div>
+
+<h3>① 开放模型：先看能下载什么，再看跑分</h3>
+<div class="plain">MiniMax 已经公布新模型的技术报告，但下载权重还要等；欧洲的研究联盟则开放了基础模型，聊天版仍在准备。</div>
+<div class="card">
+<p>金十科技综述确认 MiniMax 已发布 M4；参数量以技术报告为准，为<span class="num">2.74 万亿</span>，每个词元调用约<span class="num">660 亿</span>参数，支持<span class="num">100 万</span>词元上下文。官方仓库仍标注权重「即将发布」〔HN 427 分／147 条评论，第 8 位〕；参数和评测由厂商披露，能够使用线上服务与能够复现模型是两回事。</p>
+<p>OpenEuroLLM 的 Prelude 则开放了<span class="num">90 亿</span>参数基础模型和训练检查点；联盟称数据覆盖<span class="num">35 种</span>语言，英语、数学和代码合计占<span class="num">80%</span>，部分训练数据仍在整理〔HN 826 分／206 条评论，第 9 位〕。它已可供研究者微调，不能把多语种覆盖理解成各语言表现接近，也不宜直接当聊天助手用。</p>
+</div>
+<div class="hn-headline">
+<div class="rank">Headline of the Day</div>
+<h4>开放权重模型距离闭源前沿有多远？</h4>
+<div class="stats">HN 第 3 位 · 544 分／444 条评论 · 来源：Sebastian Raschka 博客 · 入选：可复查的比较方法能补充订阅中的模型发布。更高分的 Prelude、Cloudflare 并入相关段落；NSA、Ergo 等旧帖不重做头条，Rex 为单品发布，Science 癌症评论未能抓取正文。</div>
+<p>作者固定使用 Artificial Analysis 的同一版进度指数，回查公开闭源模型最早何时达到相同分数。Kimi K3.1 Pro 开放权重当天落后 <b>64 天</b>，亚马逊 Ergo 开放权重当天落后 <b>175 天</b>；这是单一指数衡量的公开发布时差，不能推断未公开模型的能力，也不能直接套在尚未开放权重的 M4 上。</p>
+</div>
+
+<h3>② 加密升级：服务商开始给出迁移期限</h3>
+<div class="plain">网站服务商提前了加密升级计划，组网软件也开始启用新的连接保护；研究人员说，眼下公布的结果还不足以威胁现行标准。</div>
+<div class="card">
+<p>Cloudflare 将全面迁移目标由<span class="num">2029 年</span>提前至<span class="num">2027 年</span>，计划覆盖其产品及内部基础设施，并要求关键供应商采用后量子密码技术〔金十；HN 769 分／410 条评论，第 6 位〕。这给依赖它的机构一个排期依据；仍需分别检查走 Cloudflare 的连接、直连源站和自管系统，公告没有承诺所有客户链路已升级。</p>
+<p>Tailscale 同日公布了后量子密钥交换的新版进展〔HN 330 分／53 条评论，第 5 位〕。MIT 科技评论援引独立评审组称，Anthropic 所披露的理论结果离威胁当前后量子标准所需的现实计算能力仍很远。现有迁移计划继续推进，关于主流加密已经遭到实用破解的说法没有得到这些材料支持。</p>
+</div>
+
+<h3>③ 科研发表：预印本拟提前，机器验算也要看命题</h3>
+<div class="plain">美国的科研资助机构想让研究者投稿时就公开稿件；数学界也在讨论，怎样用软件逐步检查模型写出的证明。</div>
+<div class="card">
+<p>据《自然》报道，美国国立卫生研究院（NIH）拟要求受资助者在向期刊投稿时同步公开预印本；不打算投稿的研究不因此被要求公开，修订稿也不要求逐版上传。政策尚未生效；若实施，公众将更早看到结果，同时更需要区分预印本与经期刊同行评议的版本。</p>
+<p>MIT 科技评论报道，Anthropic 在一份<span class="num">5 页</span>预印本中声称构造了希尔伯特空间不变子空间问题的反例，并称随附代码已通过 Lean 检查。《自然》说明 Lean 能按形式规则核验推导；这仍留下独立复核的工作，包括确认编码命题与原问题一致，以及检查证明所依赖的前提。</p>
+</div>
+
+<h3>④ 地缘政治：停火呼吁与航运通行分开看</h3>
+<div class="plain">中国在安理会呼吁各方停火并恢复海峡安全通行，英国海事机构仍接到商船遇袭通报；乌克兰则说反复的袭击拖慢了电力修复。</div>
+<div class="card">
+<p>《联合早报》援引新华社与中新社称，中国常驻联合国代表傅聪在<span class="num">12 月 3 日</span>安理会辩论中呼吁保护海员并恢复霍尔木兹海峡正常通行。金十中东综述引述英国海上贸易行动办公室的遇袭通报，并引述美军称截至当日已迫使<span class="num">163 艘</span>商船掉头。这是美方公布的累计拦阻数，不能直接用来估算海湾减供幅度。</p>
+<p>金十俄乌综述援引乌克兰能源部长说，反复遇袭阻碍修复工作；竹新社转引路透社称，俄方<span class="num">12 月 2 日</span>袭击乌克兰多地，造成至少<span class="num">21 人</span>死亡。伤亡是报道所及下限，恢复供电还取决于修复队能否持续进场。</p>
+</div>
+<div class="odds">
+<div class="cap">Polymarket · 最近成交价折算的隐含概率 · 24 小时成交为子市场口径</div>
+<div class="row"><span>截至 12 月 15 日 23:59（伊朗时间），美国是否未对伊朗实施合约所定义的打击？此档不衡量各方全面停火。· 24 小时成交约 8,867 美元</span><b>47.5%</b></div>
+</div>
+
+<h3>⑤ 人文社会：把中学时期的公共记忆留下来</h3>
+<div class="plain">有团队建了一个档案馆，请当年还在上中学的人写下自己怎样得知白纸运动，以及后来受到哪些影响。</div>
+<div class="card">
+<p>中国数字时代转载「中国人权」介绍：档案馆收录<span class="num">1,191 份</span>问卷及<span class="num">17 份</span>文字访谈，公开留言经过去标识化处理，保留原文。这批材料的价值在于保留个体讲述；自愿填写的问卷不能推算当时全体中学生的态度。同文介绍的干部任免资料库为记录附上原文出处，读者可以把履历与作者整理的人际关系分开核对。</p>
+</div>
+
+<h3>⑥ 批判监督：看清「全部解决」覆盖了谁</h3>
+<div class="plain">柬埔寨宣布有工人领到了拖欠的工资，有中国外派工人仍在另一条投诉渠道追讨；公开材料还无法确认两边的名单是否重合。</div>
+<div class="card">
+<p>中国数字时代存档的报道援引柬方通告和当地媒体称，<span class="num">279 名</span>工人已领取工资和补偿；另有一名在当地教育项目工作的中方外派员工在实名投诉中称仍被欠薪约<span class="num">27 万元人民币</span>。公开材料无法确认投诉人是否属于柬方结案所覆盖人群，也未见这笔欠薪已支付的凭据；未独立核实的资金挪用指控不采纳。</p>
+<p>另据 GRILLED 与 DeSmog，拜耳授粉昆虫宣传活动的公关奖项申报材料提到配合政府关系团队反对农药限制；报道也用公开记录核对了相关游说活动〔HN 504 分／171 条评论，第 39 位〕。这些材料能说明宣传和游说同时发生，不能单凭公关公司自述认定某条法案由此受阻。</p>
+</div>
+
+<h3>⑦ 美国就业：私营调查先行，官方数字待揭晓</h3>
+<div class="plain">私营调查显示美国仍有企业在增加员工，但新增速度有限；官方就业报告今晚公布，还会交代失业率和工资变化。</div>
+<div class="card">
+<p>金十引述 ADP 的<span class="num">11 月</span>私营就业增量为<span class="num">7.6 万</span>；Revelio Labs 另估非农增加<span class="num">3.76 万</span>。二者样本与方法不同，也不能替代美国劳工统计局的官方非农。官方报告定于北京时间<span class="num">12 月 4 日 21:30</span>发布；联储盘口反映的是稍晚的议息声明所公布的利率上限变动。</p>
+</div>
+<div class="odds">
+<div class="cap">Polymarket · 最近成交价折算的隐含概率 · 24 小时成交为子市场口径</div>
+<div class="row"><span>美联储 12 月会议后会加息 25 个基点吗？· 子档截止 12 月 9 日 23:59（UTC）· 24 小时成交约 71.60 万美元</span><b>94.65%</b></div>
+</div>
+
+<h3>⑧ 加密市场：比特币大跌，稳定币占比上升</h3>
+<div class="plain">比特币急跌后有所反弹，稳定币在加密市场总市值中的份额仍比前一天高。</div>
+<div class="card">
+<p>TradingView 的 Bitstamp 小时线，北京时间<span class="num">12 月 4 日 09:00–10:00</span>一格收于<span class="num">52,432 美元</span>，较前一日同一时段低约<span class="num">11.8%</span>；USDT 市值占比由<span class="num">8.54%</span>升至<span class="num">9.28%</span>。该占比受其他币种价格下跌影响，不能单独证明有多少资金流入稳定币。cnBeta 聚合报道将部分抛压归于加密安全担忧，不能据此认定已经发生密码破解。吴说订阅解析故障，最新可见发布日为<span class="num">11 月 24 日</span>，本段由报价和订阅快讯交叉核对。</p>
+</div>
+<div class="odds">
+<div class="cap">Polymarket · 最近成交价折算的隐含概率 · 24 小时成交为子市场口径 · 以币安 BTC/USDT 分钟收盘价判定</div>
+<div class="row"><span>比特币在 12 月 4 日 12:00（美东）会高于 52,000 美元吗？· 24 小时成交约 10.13 万美元</span><b>50.2%</b></div>
+<div class="row"><span>比特币在 12 月 4 日 12:00（美东）会高于 54,000 美元吗？· 24 小时成交约 14.99 万美元</span><b>21.25%</b></div>
+</div>
+
+<h3>⑨ 期权与市场走势（通俗版）</h3>
+<div class="plain">标普跟踪基金仍可能在附近来回，纳指跟踪基金比上一份日报偏强；如果跌破下方关键价位，纳指跟踪基金的回撤空间更大。</div>
+<div class="card">
+<p>期权日报取美东<span class="num">12 月 3 日 16:07</span>附近的快照，价格以当地当日正式收盘为准，周五为正常交易日。标普基金 SPY 预计在<span class="num">734–744 美元</span>反复，站稳<span class="num">745</span>看<span class="num">750</span>，失守<span class="num">735–734</span>先看<span class="num">733、730</span>；纳指基金 QQQ 由偏弱转为略偏上，站稳<span class="num">680</span>看<span class="num">685</span>，跌破<span class="num">665–664</span>看<span class="num">662、655</span>。按整日折算，SPY 波幅约<span class="num">0.63%</span>、比特币基金 IBIT 约<span class="num">4.60%</span>。比特币未收复日报观察区<span class="num">53,100–55,200 美元</span>，且新一格 USDT 占比仍在<span class="num">9%</span>上方；若加密与美债同时承压，要留意 QQQ 跌破下沿后的反应。以上为条件情景。</p>
+</div>
+
+<h3>⑩ 一周回顾</h3>
+<div class="plain">美股进入本周后，芯片股的涨幅超过大盘；比特币却比上周同一时刻低得多。加密升级也从监管提醒进入服务商公开排期。</div>
+<div class="card">
+<p><b>美股与比特币分化。</b>按 TradingView，从美东<span class="num">11 月 27 日</span>提前收盘（交易<span class="num">3.5 小时</span>）到<span class="num">12 月 3 日</span>收盘，本周已交易<span class="num">4 天</span>：标普 500 涨约<span class="num">1.49%</span>，纳斯达克 100 涨约<span class="num">3.31%</span>，费城半导体指数涨约<span class="num">8.88%</span>；周四三者分别涨约<span class="num">0.06%、0.89%、3.90%</span>。比特币按北京时间<span class="num">11 月 27 日与 12 月 4 日</span>同一小时格比较，跌约<span class="num">13.54%</span>。</p>
+<p><b>密码升级落到产品。</b>本周早先的 NSA 迁移提醒与科技公司的联合声明提出尽快更新；周四的新增信息是 Cloudflare 把完成目标提前，Tailscale 发布新版。接下来可检验的是各服务实际覆盖哪些连接，以及旧系统何时完成切换。</p>
+</div>
+
+<footer>数据来源：Miniflux 11 个有入窗条目的源，默认窗自北京时间 12 月 2 日 08:00 至 12 月 4 日上午复核，含已读与未读 1,548 条；周窗自 11 月 27 日 08:00（两窗并集 4,593 条），周窗补取条目未标记。吴说订阅解析故障，最后入库为 11 月 24 日。<br>Hacker News 首页前 100 位（99 条帖子与 1 条招聘）；Polymarket 热点榜按 24 小时成交量取前 20 个开放事件，剔除体育、最低流动性 5 万美元，另检索同题档；行情取 TradingView；期权日报已纳入（覆盖美东 12 月 3 日收盘）。<br>窗口内 873 条未读已全部标记为已读（300＋300＋273 条）。</footer>
+</div>
+</body>
+</html>
