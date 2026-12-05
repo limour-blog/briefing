@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日简报 · 2026-12-05</title>
+<style>
+:root{--bg:#faf9f7;--card:#fff;--ink:#1a1a1a;--muted:#64615e;--line:#e8e5e0;--accent:#a83e25;--accent-soft:#f6e8e2}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;padding:40px 16px}.wrap{max-width:720px;margin:0 auto}header{border-bottom:3px solid var(--ink);padding-bottom:18px;margin-bottom:24px}.kicker{font-size:13px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}h1{font-size:30px;font-weight:800;margin:6px 0 2px}.meta{font-size:13px;color:var(--muted)}.lead{background:var(--ink);color:#fff;border-radius:10px;padding:18px 22px;font-size:15px;margin-bottom:36px}.lead b{color:#f0b09a}h3{font-size:18px;font-weight:800;margin:36px 0 12px;padding-left:12px;border-left:4px solid var(--accent)}.plain{background:var(--accent-soft);border-radius:10px;padding:14px 20px;font-size:14.5px;color:#5c3a2b;margin-bottom:12px}.card,.odds{background:var(--card);border:1px solid var(--line);border-radius:10px}.card{padding:20px 24px;font-size:14.5px}.card p{margin-bottom:12px}.card p:last-child{margin-bottom:0}.num,.odds .row b{color:var(--accent);font-weight:700}.odds{padding:14px 20px;font-size:13.5px;margin-top:8px}.cap{font-size:12px;color:var(--muted);margin-bottom:6px}.odds .row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}.odds .row:last-child{border-bottom:none}.odds .row b{white-space:nowrap}.hn-headline{background:var(--ink);color:#fff;border-radius:10px;padding:22px;margin-top:12px}.hn-headline .rank{font-size:12px;letter-spacing:.15em;color:#f0b09a;text-transform:uppercase}.hn-headline h4{font-size:19px;margin:6px 0 4px;line-height:1.4}.hn-headline .stats{font-size:12.5px;color:#d5d5d5}.hn-headline p{font-size:14px;color:#f1f1f1;margin-top:10px}footer{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="kicker">Daily Briefing</div><h1>每日简报</h1><div class="meta">2026 年 12 月 5 日 · 周六 · 订阅聚合 + Hacker News + Polymarket 融合</div></header>
+<div class="lead"><b>一句话：</b>美国非农就业意外减少，英伟达延后递交季报，Chrome 为更换部分网站证书定下期限，比特币跌破五万美元。</div>
+
+<h3>① 人工智能：训练指标看不全模型能力</h3>
+<div class="plain">Anthropic 公布了模型学习文本的进展，指出模型后续还能学会更多任务，单看训练曲线会漏掉这些变化。</div>
+<div class="card">
+<p>AI 新闻聚合收录了 Anthropic 首席科学官 Jared Kaplan 的披露。他把两家实验室各自的预训练损失曲线放在一起：数据集、单位都不相同，可比较曲线走势，不宜比较高低。这个数字衡量模型预测文本的误差，适合在训练早期跟踪同类模型，但实践任务还需另测。</p>
+<p>风向旗和 Hugging Face 模型卡也提供了一个可核对的新增样本：通义千问公开 Qwen4-35B-A3B 权重，采用 Apache<span class="num"> 2.0</span> 许可。模型卡将<span class="num">350 亿</span>参数、每次激活<span class="num">30 亿</span>参数，与另列的嵌入及多词元预测模块分开统计〔HN 957 分／229 条评论，第 48 位〕；激活参数数目不能直接换算成本地加载所需的内存。</p>
+</div>
+<div class="hn-headline">
+<div class="rank">Headline of the Day</div><h4>Anthropic 公开训练曲线：模型进步需要用什么来衡量？</h4>
+<div class="stats">HN 第 7 位，70 分／30 条评论 · 来源：Anthropic 研究博客。入选：当日原文和订阅相互印证，附可核对的比较实例。更高分的 Chrome、Qwen 帖并入正文，NSA、Ergo 与开放权重比较等旧帖不重做；Rex 属单品发布，密码攻击推测缺乏公开验证，银行广告追踪原帖正文未能抓取。</div>
+<p>作者举例称，三个版本的 Sonnet 预训练损失相近，内部综合能力指数却由 <b>130</b> 升至 <b>140</b>。他建议把训练早期的指标和直接能力测试并用；这是研究人员的提议，不能据此认为行业已设立共同门槛。</p>
+</div>
+
+<h3>② 网站安全：Chrome 给证书换发定下期限</h3>
+<div class="plain">浏览器已经通知受影响的证书机构；到了期限，仍使用这些机构旧密钥签发证书的网站，访客可能先看到拦截页。</div>
+<div class="card">
+<p>Google 安全团队计划从<span class="num">2027 年 3 月 15 日</span>起，不再默认信任链中含有 ECDSA P-256 认证机构密钥的网站证书。风向旗与小众软件转述了同一公告〔HN 491 分／271 条评论，第 26 位〕。网站经营者要同服务商核对整条证书链，确认替换后的证书符合新规则；这一截止日针对 Chrome 的信任政策，不能套到所有浏览器，也不足以证明现行通信已被普遍破解。</p>
+</div>
+
+<h3>③ 科研前沿：光纤原型识别手写数字</h3>
+<div class="plain">研究人员让图像信号在光纤里循环，再从输出识别手写数字；目前做的是实验室分类测试。</div>
+<div class="card">
+<p>MIT 科技评论采访东京大学张永博团队：实验使用约<span class="num">200 米</span>的光纤环路，作者报告手写数字测试准确率约<span class="num">97%</span>，并在光电硬件上检查了仿真与实测是否吻合。受访者也指出，在部分工作状态下噪声会被放大。报道没有给出同任务、同精度的整机耗电对照，能否扩展到语言或多模态任务仍待检验。</p>
+</div>
+
+<h3>④ 地缘政治：油轮起火原因未定，欧盟宣布追加制裁</h3>
+<div class="plain">英国海事机构接到油轮起火和船员受伤报告；欧盟理事会另宣布追加对俄制裁。</div>
+<div class="card">
+<p>金十援引英国海上贸易行动办公室称，一艘油轮在阿联酋富查伊拉以东约<span class="num">9 海里</span>的水域发生机舱火灾，起火原因未确认。伊朗革命卫队也通报海峡以东有油轮爆炸，现有通报不足以确认两条消息指同一艘船，不能合并计算。</p>
+<p>金十转引欧盟理事会宣布通过新制裁。基辅军事管理局称，最新一轮袭击造成首都<span class="num">2 人</span>死亡；这是首都当次通报的口径。俄乌综述提到英、法、德安全顾问赴华盛顿磋商，现有材料未显示磋商已达成协议。</p>
+</div>
+
+<h3>⑤ 人文社会：短剧治理把要求写进推荐规则</h3>
+<div class="plain">广电总局要求平台减少情节雷同的短剧，还要求榜单、搜索和推荐减少对这些作品的优待。</div>
+<div class="card">
+<p>《联合早报》回看<span class="num">12 月 1 日</span>专项治理：重生、逆袭等题材被列入减少同质化的范围，从平台是否加权、是否在导航页集中导流也能观察执行情况。报道援引了一项访问<span class="num">18 名</span>临近毕业大学生的研究；访谈记录了部分受访者怎样借剧情理解求职压力，样本不支持推算全体观众的动机。平台据传将下架的具体数量未获确认。</p>
+</div>
+
+<h3>⑥ 批判监督：英伟达延报，财务内控待修</h3>
+<div class="plain">英伟达说财务报告的内部检查有重大缺陷，季度报告将延后；公司还在复查此前对外披露的内容。</div>
+<div class="card">
+<p>金十转述英伟达称，将在延长期内提交<span class="num">10-Q</span>，并称这项缺陷未造成已发布历史报表错报。内控缺陷说明防止或发现错报的程序有问题；是否需要修改报表，仍须看正式申报与后续披露。国会质询与本次延报可按时间并列，质询中的指控不当作已查实结论。</p>
+<p>另据《联合早报》转引新华社，中央纪委国家监委派出的<span class="num">11 个</span>工作组在河北暗访<span class="num">167 个</span>县、市、区，并在反馈会上指出部分基层问题仍突出。通报交代了调查覆盖面，未给出问题清单或逐项整改结果。</p>
+</div>
+<div class="odds">
+<div class="cap">Polymarket · 最近成交价折算的隐含概率 · 24 小时成交为子市场口径 · 以符合规则的再次正式宣布或实际离任为准</div>
+<div class="row"><span>截至 2026 年 12 月 31 日 23:59（美东），黄仁勋会再次辞去或被免去英伟达首席执行官职务，或正式宣布此事吗？· 24 小时成交约 40.50 万美元</span><b>14.4%</b></div>
+<div class="row"><span>截至 2027 年 3 月 31 日 23:59（美东），同一离任条件会满足吗？· 24 小时成交约 17.10 万美元</span><b>34.5%</b></div>
+</div>
+
+<h3>⑦ 美国就业：岗位减少，失业率也下降</h3>
+<div class="plain">美国官方就业报告显示雇主岗位减少，另一个调查里的失业率小幅下降；美联储下周才做决定。</div>
+<div class="card">
+<p>金十转述官方报告：<span class="num">11 月</span>非农岗位净减<span class="num">6,000 个</span>，前两个月累计下修<span class="num">7.8 万</span>；失业率降至<span class="num">4.0%</span>。岗位变动主要来自机构调查，失业率来自家庭调查，两项可以同向下降。前一日 ADP 的私营就业估算不可替代官方非农。下方合约只看本次政策声明给出的联邦基金利率目标区间上限。</p>
+</div>
+<div class="odds">
+<div class="cap">Polymarket · 买卖报价中点折算的隐含概率 · 24 小时成交为子市场口径</div>
+<div class="row"><span>美联储 12 月会议后会加息 25 个基点吗？· 子档截止 12 月 9 日 23:59（UTC）· 24 小时成交约 180.46 万美元</span><b>96.55%</b></div>
+</div>
+
+<h3>⑧ 区块链与加密：比特币跌破昨日低位</h3>
+<div class="plain">比特币跌破昨天的低位，稳定币在加密市场总市值中的占比又上升了。</div>
+<div class="card">
+<p>TradingView 的 Bitstamp 小时线在北京时间<span class="num">12 月 5 日 05:00–06:00</span>报<span class="num">47,974 美元</span>，比前一日同一小时格低<span class="num">10.58%</span>；TradingView 的 USDT 市值占比同格为<span class="num">9.93%</span>。其他币种价格下跌也会推高这个比例。订阅快讯报道了盘中跌破<span class="num">5 万美元</span>，现有材料无法量化密码安全担忧对跌幅的影响，也没有证实比特币签名被实用破解。下方合约使用币安的 BTC/USDT 分钟价，和上述 Bitstamp 美元报价不同。</p>
+</div>
+<div class="odds">
+<div class="cap">Polymarket · 最近成交价折算的隐含概率 · 24 小时成交为子市场口径</div>
+<div class="row"><span>比特币在 12 月 5 日 12:00（美东）会高于 50,000 美元吗？· 24 小时成交约 7.16 万美元</span><b>23.95%</b></div>
+<div class="row"><span>比特币在 12 月 5 日 12:00（美东）会高于 52,000 美元吗？· 24 小时成交约 4.12 万美元</span><b>6.4%</b></div>
+</div>
+
+<h3>⑨ 期权与市场走势：下周先看下方关键价位</h3>
+<div class="plain">跟踪标普和纳指的基金都比上一份日报偏弱；如果继续回落，纳指基金下方的空间更大。</div>
+<div class="card"><p>美东<span class="num">12 月 4 日 16:06–16:07</span>快照将观察期移到<span class="num">12 月 11 日</span>；周末休市，沿用周五正式收盘：标普基金 SPY 为<span class="num">728.32 美元</span>，纳指基金 QQQ 为<span class="num">655.29 美元</span>。SPY 若跌破<span class="num">725</span>且收不回，先看<span class="num">720、712–713</span>，站稳<span class="num">745</span>才会改写偏弱判断；QQQ 失守<span class="num">650</span>先看<span class="num">640、633–634</span>，站稳<span class="num">673</span>才明显减压。整日折算的预期波幅分别约<span class="num">0.81%</span>和<span class="num">1.28%</span>。比特币的后续小时格已低于日报观察位<span class="num">48,550 美元</span>，同时稳定币占比仍高；若比特币基金 IBIT 开市后也失守<span class="num">27.50 美元</span>且收不回，可再观察纳指基金下方关口。</p></div>
+
+<h3>⑩ 一周回顾</h3>
+<div class="plain">标普周五回吐了此前的周内涨幅，比特币一周跌得更多；中国制造业调查仍偏弱，美国非农岗位转为减少。</div>
+<div class="card">
+<p><b>周五回撤抹平标普周涨幅。</b>TradingView 标普指数周五最后一个常规半小时格报<span class="num">7,297.07</span>，比周四收盘低<span class="num">1.47%</span>；和<span class="num">11 月 27 日</span>提早收盘（交易<span class="num">3.5 小时</span>）的<span class="num">7,297.49</span>相比，本周<span class="num">5 个</span>交易日下来基本持平。比特币按北京时间<span class="num">11 月 28 日和 12 月 5 日 05:00–06:00</span>两格比较，下跌<span class="num">19.70%</span>。</p>
+<p><b>调查与实际公布值分开看。</b>周一中国公布<span class="num">11 月</span>制造业 PMI 为<span class="num">49.4</span>，比前月升<span class="num">0.1 点</span>但连续第二个月低于<span class="num">50</span>；周五公布的美国非农岗位转为净减，周初的就业增量预估并未兑现。两项统计分别衡量制造业景气和非农岗位变化，不能直接用来比较两国就业强弱。</p>
+</div>
+
+<footer>数据来源：Miniflux 两天窗有 11 个源、1,472 条，含已读与未读，窗口从北京时间 12 月 3 日 08:00 至 12 月 5 日 06:06 复核；周窗从 11 月 28 日 08:00 起，两窗去重合计 4,706 条。<br />Hacker News 首页前 100 位，由官方 API 补齐核验。Polymarket 按 24 小时成交量取前 20 个开放事件，剔除体育、最低流动性 5 万美元；引用档复核至北京时间 06:06。行情另取 TradingView；当日期权日报已纳入，覆盖美东 12 月 4 日收盘。<br />窗口内 675 条未读已全部标记为已读（300＋300＋75 条）；未标记周窗额外条目。</footer>
+</div>
+</body>
+</html>
