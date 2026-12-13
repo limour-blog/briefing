@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日简报 · 2026-12-13</title>
+<style>
+:root{--bg:#faf9f7;--card:#fff;--ink:#1a1a1a;--muted:#6b6b6b;--line:#e8e5e0;--accent:#b5492e;--accent-soft:#f6e8e2}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;padding:40px 16px}.wrap{max-width:720px;margin:auto}header{border-bottom:3px solid var(--ink);padding-bottom:18px;margin-bottom:24px}.kicker{letter-spacing:.2em;text-transform:uppercase}header h1{font-size:30px;margin:6px 0 2px}.meta,.kicker{font-size:13px;color:var(--muted)}.lead,.hn-headline{background:var(--ink);color:white;border-radius:10px;padding:18px 22px}.lead{margin-bottom:36px;font-size:15px}.lead b,.hn-headline .rank{color:#f0b09a}h3{font-size:18px;margin:40px 0 12px;padding-left:12px;border-left:4px solid var(--accent)}.plain,.card,.odds{border-radius:10px}.plain{background:var(--accent-soft);color:#5c3a2b;margin-bottom:12px;padding:14px 20px;font-size:14.5px}.card,.odds{background:var(--card);border:1px solid var(--line);padding:20px 24px;font-size:14.5px}.card p+p{margin-top:12px}.num,.odds .row b{color:var(--accent);font-weight:700}.odds{margin-top:8px;padding:12px 20px;font-size:13.5px}.odds .cap{font-size:12px;color:var(--muted);margin-bottom:4px}.odds .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.odds .row+.row{border-top:1px dashed var(--line)}.odds .row b{white-space:nowrap}.hn-headline{margin-top:12px}.hn-headline .rank{font-size:12px;letter-spacing:.1em}.hn-headline h4{font-size:19px;margin:6px 0 4px}.hn-headline .stats{font-size:12.5px;color:#c9c9c9}.hn-headline p{font-size:14px;color:#e8e8e8;margin-top:10px}footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="kicker">Daily Briefing</div><h1>每日简报</h1><div class="meta">2026 年 12 月 13 日 · 周日 · 订阅聚合 + Hacker News + Polymarket</div></header>
+<div class="lead"><b>一句话：</b>OpenAI 公布多篇数论证明预印本，美国临时拨款把联邦科研改组再推迟到明年三月，霍尔木兹海峡再传油轮遇袭，比特币较前一天同一时点回升。</div>
+
+<h3>① 科研前沿：OpenAI 公开 abc 猜想证明手稿</h3>
+<div class="plain">OpenAI 公布了几份数学证明手稿，研究者现在可以检查其中的推导。</div>
+<div class="card">
+<p>OpenAI 在 <span class="num">12 月 12 日</span>更新中公布 <span class="num">12 篇</span>手稿。abc 手稿声称给出一个明确的上界：对互质正整数的加法等式，和能比等式里不同质因数的乘积大多少。cnBeta 本周报道的 Claude 团队此前公开的是更一般的数域版本的命题文件，当时尚未公布完整推导。两组材料的结论范围和公开程度不同，不能互相充当证明。</p>
+<p>同批尚纽埃尔猜想的手稿把复数及其指数之间的关系转化为对积分的估计（HN 第 <span class="num">4</span> 位，<span class="num">22 分、1 条评论</span>）。OpenAI 仓库列出了 abc 和尚纽埃尔等结果的 Lean 声明和检查配置；可确认材料已经公开，本刊未复跑检查，也未核实独立审查的结论。与同批扩展黎曼假设相关的预测市场已进入提议结算，故不列为活跃赔率。</p>
+</div>
+<div class="hn-headline"><div class="rank">Headline of the Day · HN 第 1 位</div><h4>abc 猜想：新手稿给出了怎样的上界？</h4><div class="stats">382 分 / 382 条评论 · OpenAI Math 预印本（PDF）；新帖有原稿可读，且与订阅报道中的同题研究形成对照。更高分帖中，Astra、OpenFace 和开源戏仿上期已处理；检索偏差见监督段；其余较高分帖涉及立法评论、讣告、外交访谈、文档格式、研究者联署、产品讨论或个人项目，未取作科研头条。</div><p>手稿把一个高度不等式用于普通整数，声称对正有理数指数参数能计算出最小的上界常数。这个可计算的结论比只断言「存在某个上界」更具体，也让读者能分开核对所用的不等式与最后的推导。</p></div>
+
+<h3>② 科技产业：TensorFlow 转入维护，得州算力项目缺客户</h3>
+<div class="plain">谷歌将把 TensorFlow 的开发资源集中到修漏洞和更新依赖；得州有不少拟建数据中心仍未找到客户。</div>
+<div class="card">
+<p>谷歌开发者博客和风向旗均报道，TensorFlow 自 <span class="num">2.22</span> 起继续修复严重缺陷和更新依赖，并建议新的生成式 AI 项目评估 Keras、JAX 等工具（HN 第 <span class="num">60</span> 位，<span class="num">173 分、46 条评论</span>）。已经上线的系统仍能获得维护，变化主要影响新项目的选型。</p>
+<p>AI 新闻聚合转引《金融时报》报道，得州电网运营商统计的 <span class="num">429 个</span>电力申请项目中，约 <span class="num">67%</span> 尚无客户（同篇 FT 报道在 HN 第 <span class="num">83</span> 位，<span class="num">132 分、81 条评论</span>）。金十最新可见的科技综述另提到电网推迟了 <span class="num">18 个</span>相关开发项目。前一个比例只衡量申请项目的客户落实情况，不能当成已建机房空置率。</p>
+</div>
+
+<h3>③ 地缘政治：油轮遇袭，迈阿密会晤仍待落地</h3>
+<div class="plain">英国海上贸易行动办公室通报一艘油轮在霍尔木兹海峡被击中；白宫官员称特朗普将在迈阿密设宴款待习近平。</div>
+<div class="card">
+<p>金十中东综述援引英国海上贸易行动办公室称，油轮在 <span class="num">12 月 11 日</span>遭不明发射物击中，全体船员安全。伊朗另称有油轮触雷起火，现有材料不足以确认两则通报指向同一艘船。下列海峡合约以 IMF PortWatch 的 <span class="num">七日移动平均达到 60 艘次</span>为门槛；以伊停火合约看两国之间有无符合规则的直接打击，不能用来判断商船是否安全。</p>
+<p>《联合早报》转引路透社称，美方计划在 <span class="num">12 月 15 日</span>峰会结束后设宴。美国农业部已确认中国订购 <span class="num">35.1 万公吨</span>美国高粱，美方同时宣布收紧部分关键技术出口限制；现行贸易休战是否续期仍待会晤结果。金十俄乌综述则引述泽连斯基呼吁将美方所提假日停火延长为永久停火，截稿材料未确认俄方同意该提议。</p>
+</div>
+<div class="odds"><div class="cap">Polymarket · Yes 最近成交隐含概率 · 24 小时成交为子市场口径</div>
+<div class="row"><span>霍尔木兹海峡通行量达到上述门槛？截至 <span class="num">12 月 31 日（美东）</span> · 约 22.28 万美元</span><b>0.7%</b></div>
+<div class="row"><span>以色列与伊朗停火维持？截至 <span class="num">12 月 25 日 23:59（伊朗时间，按规则）</span> · 约 4,743 美元</span><b>95.5%</b></div>
+</div>
+
+<h3>④ 人文社会：横店演员把景区互动当作正职</h3>
+<div class="plain">横店有演员因为进组收入不稳，转到景区扮演角色，和游客猜谜、对歌。</div>
+<div class="card"><p>《联合早报》采访的表演专业毕业生孙会鑫说，景区工作给了他更稳定的收入。横店影视城内容创制中心导演称，园区已有 <span class="num">400 多名</span>全职互动演员，节假日另有 <span class="num">两三百人</span>客串；报道引述横店上半年周均接待剧组同比减少约 <span class="num">24.8%</span>。景区表演能接住部分演员的就业需求，但报道中依赖剧组的道具商和周边店家并没有得到同样的替代收入。</p></div>
+
+<h3>⑤ 批判监督：科研拨款改组暂缓，AI 检索也要查取样</h3>
+<div class="plain">美国国会延长了对科研拨款改组的叫停；一项检索实验发现，聊天机器人有时会把猜到的价格放进搜索词。</div>
+<div class="card">
+<p>《自然》报道，临时拨款把对白宫科研拨款改组的暂停延至 <span class="num">2027 年 3 月 19 日</span>。原计划扩大政治任命人员在拨款中的作用，弱化同行评议；白宫预算办公室称调整将改善监督。金十援引 CNN 报道，特朗普称已签署拨款法案；延期保留了国会重新审议的时间，未永久撤销改组。</p>
+<p>Dan Shapiro 在西雅图心理咨询收费问题上测试了 <span class="num">11 个模型、1,075 次</span>完整运行，超过一半至少一次把预先猜测的价格放进搜索词（HN 第 <span class="num">11</span> 位，<span class="num">664 分、193 条评论</span>）。单个报价可以查到原文，但用带目标价格的检索结果估计整个市场的高端收费，样本容易偏离市场分布。这项实验未证明其他任务也有同样的发生率。</p>
+<p>中国数字时代收录的「数据GO」按人社部资料计算，<span class="num">2026 年前十个月</span>职工养老参保净增 <span class="num">828 万人</span>，居民养老净减 <span class="num">519 万人</span>。两组净变动不能识别有多少人从一种制度转入另一种，也不能判定居民养老少掉的人有多少已中断保障。</p>
+</div>
+
+<h3>⑥ 区块链与加密：比特币回升，两档合约观察各自触价</h3>
+<div class="plain">比特币周末回升，泰达币占加密市场总市值的比重比前一天低。</div>
+<div class="card"><p>TradingView 的 Bitstamp 小时线在北京时间 <span class="num">12 月 13 日 06:00</span>结束时为 <span class="num">47,993 美元</span>，较前一天同一时点涨 <span class="num">2.77%</span>；同期 USDT.D 从 <span class="num">10.17%</span> 降至 <span class="num">9.98%</span>，占比变化不能直接当作资金流量。下列合约均从各自开盘起观察币安 BTC/USDT 的一分钟高点或低点，不能用 Bitstamp 的美元报价判定。两档可以先后触及，并不互斥。</p></div>
+<div class="odds"><div class="cap">Polymarket · Yes 最近成交隐含概率 · 24 小时成交为子市场口径</div>
+<div class="row"><span>比特币触及 50,000 USDT 或更高？截至 12 月 31 日（美东） · 约 9,196 美元</span><b>76%</b></div>
+<div class="row"><span>比特币触及 42,500 USDT 或更低？截至 12 月 31 日（美东） · 约 1.29 万美元</span><b>42.3%</b></div>
+</div>
+
+<h3>⑦ 一周回顾</h3>
+<div class="plain">过去一周，公开的数学证明材料增加，美国赶在停摆前续上拨款，比特币高于上周同一时点。</div>
+<div class="card">
+<p><b>数学证明公开。</b>cnBeta 本周初跟进了 OpenAI 对四维光滑庞加莱猜想的反例声明，报道提到 DeepMind 的公开猜想库于 <span class="num">12 月 7 日</span>把该题标为已反证。随后出现的数论手稿是不同结果，已有的标注不能沿用到这些新手稿。</p>
+<p><b>美国拨款。</b>金十周窗记录显示，参院早先未能推进覆盖更多事项的方案；最终通过的临时法案范围较窄，维持联邦机关拨款，但年度国防政策、农业等事项并未随同解决。</p>
+<p><b>比特币。</b>按相隔整七天的 Bitstamp 小时线，两个北京时间 <span class="num">06:00</span> 时点（<span class="num">12 月 6 日与 13 日</span>）从 <span class="num">43,614 美元</span>升至 <span class="num">47,993 美元</span>，约涨 <span class="num">10.04%</span>。这是连续交易市场的同一时点比较。</p>
+</div>
+<footer>数据来源：Miniflux 实际覆盖 11 个订阅；短窗自 12 月 11 日 UTC 零点至截稿，共 1,186 条；周窗自 12 月 6 日 UTC 零点至截稿，合并去重共 4,747 条，均含已读和未读。Hacker News 首页前 100（99 条可用记录）；Polymarket 按开放事件 24 小时成交量取前 20，剔除体育盘，最低流动性 5 万美元，另核所引子市场。行情经 TradingView 核对；周日期权日报未排程，未纳入。<br>由 pi 自动生成 · 本次短窗实际标记 496 条为已读，额外周窗未标记。</footer>
+</div>
+</body>
+</html>
