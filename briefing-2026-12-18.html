@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日简报 · 2026-12-18</title>
+<style>
+  :root { --bg:#faf9f7; --card:#fff; --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e5e0; --accent:#b5492e; --accent-soft:#f6e8e2; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.8; padding:40px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { border-bottom:3px solid var(--ink); padding-bottom:18px; margin-bottom:24px; }
+  header .kicker { font-size:13px; letter-spacing:.2em; color:var(--muted); text-transform:uppercase; }
+  header h1 { font-size:30px; font-weight:800; margin:6px 0 2px; }
+  header .meta { font-size:13px; color:var(--muted); }
+  .lead { background:var(--ink); color:#fff; border-radius:10px; padding:18px 22px; font-size:15px; margin-bottom:36px; }
+  .lead b { color:#f0b09a; }
+  h3 { font-size:18px; font-weight:800; margin:40px 0 12px; padding-left:12px; border-left:4px solid var(--accent); }
+  .plain { background:var(--accent-soft); border-radius:10px; padding:14px 20px; font-size:14.5px; color:#5c3a2b; margin-bottom:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 24px; font-size:14.5px; }
+  .card p { margin-bottom:12px; } .card p:last-child { margin-bottom:0; }
+  .card .num { color:var(--accent); font-weight:700; }
+  .odds { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 20px; font-size:13.5px; margin-bottom:12px; }
+  .odds .cap { font-size:12px; letter-spacing:.08em; color:var(--muted); margin-bottom:6px; }
+  .odds .row { display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px dashed var(--line); }
+  .odds .row:last-child { border-bottom:none; }
+  .odds .row b { color:var(--accent); font-weight:700; white-space:nowrap; }
+  .hn-headline { background:var(--ink); color:#fff; border-radius:10px; padding:22px; margin-top:12px; }
+  .hn-headline .rank { font-size:12px; letter-spacing:.15em; color:#d9a08d; text-transform:uppercase; }
+  .hn-headline h4 { font-size:19px; font-weight:800; margin:6px 0 4px; line-height:1.4; }
+  .hn-headline .stats { font-size:12.5px; color:#c9c9c9; }
+  .hn-headline p { font-size:14px; color:#e8e8e8; margin-top:10px; }
+  footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Daily Briefing</div>
+    <h1>每日简报</h1>
+    <div class="meta">2026 年 12 月 18 日 · 周五 · 订阅聚合 + Hacker News + Polymarket 融合</div>
+  </header>
+
+<div class="lead"><b>一句话：</b>Anthropic 公开数百条有计算证据、待实验验证的生物学猜想，复旦通报论文数据造假，美伊对霍尔木兹海峡通行状况的说法仍有分歧。</div>
+<h3>① 科研前沿｜模型给出的答案，怎样才算验证过？</h3>
+<div class="plain">研究人员让模型接着自己的预测推算细胞变化，还把值得做实验的线索公开给同行。</div>
+<div class="card"><p>MIT 科技评论报道，斯坦福与 Arc Institute 团队把模型 Devo 对胚胎细胞基因表达的预测重新喂给模型。团队称，连续推演<span class="num">18 步</span>后仍保持单步预测的精度。这项测试考察误差会不会逐步放大，无法单凭预测结果确定哪些基因推动了发育。</p>
+<p>另一项工作把问题留给实验室。Nature 指出，Claude Conjectures 收录的猜想已有计算证据，仍缺实验确认。相比之下，Mistral 新发布的开放权重预览模型让外部团队可以自行重跑测试：据官方公告（HN 第 1 名 · 636 分 / 188 评），Nano 共<span class="num">950 亿</span>参数，每次激活约<span class="num">70 亿</span>。订阅报道中 Flash 与 DeepSeek 能力相当的评价来自厂方。</p>
+</div>
+<div class="hn-headline"><div class="rank">Hacker News · 今日头条</div><h4>Claude 把候选发现交给实验室筛选</h4><div class="stats">第 7 名 · 385 分 / 224 评 · Anthropic 原文 · 今晨新帖，Nature 与 AI 订阅可交叉核对。更高分的 Mistral 见上，加拿大隐私争议见下；档案站关闭昨日已报，手机漏洞旧帖和桌面框架发布另略。</div><p>团队从数万条候选中挑出数百条，逐条列出主张、依据和可继续追问的问题。例如，研究人员提出人脑中可能存在此前遗漏的活跃基因。公司宣布提供最高 1 亿美元研究资助，实际拨款和验证结果仍待公布。</p></div>
+<h3>② 学术监督｜补充表格里的疑点，怎样走到校方认定</h3>
+<div class="plain">举报人从论文附表发现疑点，学校调查时又向教师索要了原始记录。</div>
+<div class="card"><p>据《联合早报》，博主“耿同学”于<span class="num">12 月 14 日</span>发视频质疑表格中的公式。复旦学术规范委员会随后认定，被举报论文数据存在伪造、篡改，李姓教师无法提供原始数据。校方确认了学术不端，报道未给出最终处分。</p>
+<p>Nature 同日介绍了用 AI 批量筛查论文引起的争议。筛查工具能找出值得复核的表格；它无法替作者交出原始记录，也不能代替调查人员核对数据来源。</p>
+</div>
+
+<h3>③ 劳动与隐私｜关掉自己的工牌，还会被录进去吗？</h3>
+<div class="plain">汽车销售接私人电话时会摘下录音工牌，可同事胸前的设备还开着。</div>
+<div class="card"><p>《极昼工作室》采访的呼和浩特销售说，厂家要求设备每天开启<span class="num">8 小时</span>。另有前交付顾问称，漏录交车过程有时会扣<span class="num">50 元</span>绩效，顾客却未获单独告知。广州花都环卫部门回应当地争议时称工牌只有定位功能，不能把门店的录音做法推及所有工牌。</p>
+<p>加拿大的争议也涉及谁能决定保留记录。OpenMedia（HN 第 3 名 · 1,086 分 / 292 评）担心政府可要求服务商记录用户活动。这份声明写于<span class="num">12 月 9 日</span>，叙述的是众议院表决。VPN 服务商 Windscribe 随后宣布选择迁出加拿大，以维持不留日志的政策（HN 第 56 名 · 839 分 / 176 评）；迁移是否完成仍待确认。</p>
+</div>
+
+<h3>④ 人文社会｜只想看项目公告，也得加入群聊</h3>
+<div class="plain">年轻作者写道，自己没赶上论坛流行的年代，却开始怀念不用注册就能读到消息的日子。</div>
+<div class="card"><p>Maryam Sheikh 在回应 xkcd 漫画《Internet Friends》的文章里（HN 第 28 名 · 336 分 / 244 评）举了个例子：只想知道软件项目有什么变化，也得再加入一个 Discord 服务器。她怀念的是读者可以先浏览，再决定要不要加入社群。</p>
+<p>平台设计也影响用户能否轻松离开。据风向旗转引《华尔街日报》，欧盟依据《数字服务法》对 TikTok 罚款<span class="num">19.1 亿欧元</span>。欧委会认为平台未充分评估和降低身心健康风险，已有的屏幕时间限制效果不足。</p>
+</div>
+
+<h3>⑤ 地缘政治｜海峡通行和解除封锁是两件事</h3>
+<div class="plain">美国总统声称已控制海峡，伊朗交通管制官员却说近期不会开放。</div>
+<div class="card"><p>据金十转引伊朗学生通讯社，伊方指挥官称开放霍尔木兹海峡须等最高统帅下令。特朗普谈到美方控制海峡，未在该表态中宣布普遍停止拦截伊朗及其客户的船只。下方合约要求美方正式公开宣布解除或暂停封锁，个别船只获准通行不算。</p>
+<p>黑海航行也有类似的范围问题。金十<span class="num">18 日</span>俄乌综述称，克里姆林宫表示节日停火条款未提黑海。泽连斯基提出，若<span class="num">3 次</span>短暂停火奏效，应提前谈判；执行效果尚待观察。</p>
+</div>
+<div class="odds"><div class="cap">Polymarket · Yes 最近成交隐含概率 · 事件级 24 小时成交 19.5 万美元 · 美东时间</div><div class="row"><span>截至 2027 年 1 月 31 日，美国会宣布全面解除或暂停对伊海上封锁吗？</span><b>13%</b></div></div>
+<h3>⑥ 加密市场｜比特币反弹，仍未收复关键区间</h3>
+<div class="plain">比特币回升的同时，泰达币占加密市场总市值的比例下降。</div>
+<div class="card"><p>北京时间<span class="num">06:00</span>结束的小时线上，TradingView 显示 Bitstamp 比特币报<span class="num">45,928.36 美元</span>，USDT.D 为<span class="num">10.18%</span>。后者已低于期权日报关注的 10.37%，但仍要等日线确认；日报所用上根日线为 10.62%。比特币仍低于<span class="num">46,500–47,600 美元</span>区间，若跌穿 45,400，下一处关注 43,400。</p>
+<p>下方两档分别从各自建盘起算，按币安 BTC/USDT 已完成的分钟线最高价或最低价判定。先涨后跌可能两档都触及，概率无需相加到百分之百。</p>
+</div>
+<div class="odds"><div class="cap">Polymarket · Yes 最近成交隐含概率 · 事件级 24 小时成交 48.1 万美元 · 美东时间</div><div class="row"><span>截至 12 月 20 日 23:59，比特币会触及或超过 48,000 USDT 吗？</span><b>37%</b></div><div class="row"><span>截至 12 月 20 日 23:59，比特币会触及或跌破 44,000 USDT 吗？</span><b>46%</b></div></div>
+<h3>⑦ 期权与市场走势｜纳指基金重新站上支撑</h3>
+<div class="plain">标普和纳指基金都守住了近期买盘较多的位置，今天若跌回下方，回落可能加快。</div>
+<div class="card"><p>北京时间<span class="num">05:03–05:04</span>盘后快照，采用期权日报 optioncharts 的周四收盘口径。标普基金 SPY 收<span class="num">718.44</span>，守住 715 预计围绕 720 反复，站稳 721 可看 725；跌破 714 且收不回，可能快速回到 712 或 710。纳指基金 QQQ 收<span class="num">667.08</span>，守住 665 有望试探 670，突破后看 675 至 680；失守先看 660，跌破 659 再看 655。周五常规交易<span class="num">6.5 小时</span>，整日折算波幅分别约为上下<span class="num">0.95%</span>和<span class="num">1.28%</span>。TradingView 最后半小时线末价分别为 719.12 和 667.57，与日报有差异，未混算。</p>
+</div>
+
+<h3>⑧ 一周回顾</h3>
+<div class="plain">海峡里有油轮报告遇袭，美军称护航和拦截都在任务之列。</div>
+<div class="card"><p><b>航运。</b><span class="num">12 月 15 日</span>英国海上贸易行动办公室通报，过境油轮报告遭不明抛射物击中，船员安全，未报重大损坏。同日美军中央司令部列出的任务同时包括保护商船和执行对伊封锁。这解释了为何有过境记录，船东仍要核实船籍和客户是否受限。</p>
+<p><b>科研。</b>本周从细胞模型到公开猜想，研究者给出了两种可复查的材料：前者可以把预测与后续真实观测逐步对照，后者列出待测的具体主张。复旦调查则说明，底层数据一旦缺失，同行就难以从结果倒推每一步。</p>
+<p><b>市场。</b>周三到周四，期权日报对标普基金的整日折算波幅从<span class="num">1.04%</span>降至<span class="num">0.95%</span>，纳指基金从<span class="num">1.49%</span>降至<span class="num">1.28%</span>。两者都收窄，纳指基金的预期波动仍更大。</p>
+</div>
+<footer>Miniflux · 11 个订阅源 · 北京时间 12 月 16 日 08:00 至 18 日晨，共 1,516 条，含已读与未读；周回顾追溯至 11 日 08:00。Hacker News 前 100 名（末次返回 99 条） · Polymarket 未关闭事件按 24 小时成交量取前 20，剔除体育盘，流动性至少 5 万美元。行情：TradingView · 已纳入 12 月 18 日期权日报。<br>由 pi 生成 · 本次窗口未读 779 条已全部标记为已读，周回顾额外条目未标记。</footer></div></body></html>
